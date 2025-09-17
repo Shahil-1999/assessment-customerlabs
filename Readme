@@ -1,0 +1,48 @@
+User Authentication & Authorization
+
+JWT-based auth
+
+Roles: Admin & Normal User
+
+Account Management
+
+CRUD operations on accounts
+
+Destination Management
+
+CRUD operations for webhook destinations
+
+Each destination linked to an account
+
+Account Members
+
+Manage user memberships for accounts
+
+Logs
+
+Event logs of forwarded data
+
+Incoming Data Handling
+
+Accepts JSON with CL-X-TOKEN and CL-X-EVENT-ID headers
+
+Validates & forwards data to destination via async queue
+
+Rate-limited (5 req/sec per account)
+
+Validation
+
+Joi-based request validation
+
+Background Processing
+
+Bull.js (Redis) queue for async webhook forwarding
+
+Testing
+
+Mocha + Chai + Supertest for unit and integration test
+
+for running the project 
+step 1 create database
+step 2 = npm run migreate:up
+step 3 = npm run seed:all

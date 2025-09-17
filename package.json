@@ -1,0 +1,43 @@
+{
+  "name": "customerlabs-assessment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "mocha --timeout 10000",
+    "start": "nodemon server.js",
+    "migrate:up": "sequelize db:migrate",
+    "migrate:down": "sequelize db:migrate:undo",
+    "migrate:create": "sequelize migration:generate --name",
+    "seed:all": "sequelize db:seed:all",
+    "seed:undo": "sequelize db:seed:undo",
+    "seed:create": "sequelize seed:generate --name"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Shahil-1999/customerlabs-assessment.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Shahil-1999/customerlabs-assessment/issues"
+  },
+  "homepage": "https://github.com/Shahil-1999/customerlabs-assessment#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "body-parser": "^2.2.0",
+    "chai": "^6.0.1",
+    "chai-http": "^5.1.2",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mocha": "^11.7.2",
+    "mysql2": "^3.15.0",
+    "nodemon": "^3.1.10",
+    "sequelize": "^6.37.7",
+    "sequelize-cli": "^6.6.3",
+    "sinon": "^21.0.0",
+    "supertest": "^7.1.4",
+    "uuid": "^13.0.0"
+  }
+}

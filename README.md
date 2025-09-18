@@ -1,3 +1,10 @@
+# project setup
+step 1 : create database according to you and put that databasse name into your .env file.
+step 2 : npm i (install node modules)
+step 3 : npm run migrate:up (for table creation)
+step 4 : npm run seed:all (for put seed data)
+step 5 : npm start (run project)
+step 6 : npm test (to test project)
 # CustomerLabs Assessment API
 
 This is a Node.js Express API for managing accounts, destinations, users, and incoming webhook data with JWT-based authentication, role-based access control, and rate-limiting.
@@ -55,9 +62,3 @@ This is a Node.js Express API for managing accounts, destinations, users, and in
    ```bash
    git clone <repo-url>
    cd <repo-folder>
-
-## To Run
-npm start
-
-## To Test
-npm test

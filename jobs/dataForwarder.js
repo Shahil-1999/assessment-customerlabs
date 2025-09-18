@@ -5,7 +5,7 @@ const Log = require('../models/logs');
 
 // Initialize Bull queue
 const dataQueue = new Queue('data-forwarder', {
-  redis: { host: process.env.REDIS_HOST || 'localhost', port: process.env.REDIS_PORT || 6379 },
+  redis: { host: 'localhost', port: 6379 },
 });
 
 // Process jobs from the queue

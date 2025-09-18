@@ -61,7 +61,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"account_name\": \"Updated Account\",\n  \"website\": \"http://updated.com\",\n  \"updated_by\": 2\n}"
+              "raw": "{\n  \"account_name\": \"Updated Account\",\n  \"website\": \"http://updated.com\",\n  \"updated_by\": 2\n, \n  \"created_by\": 2\n}"
             },
             "url": {
               "raw": "http://localhost:3000/api/accounts/:id",
@@ -277,7 +277,7 @@
             "header": [
               { "key": "Content-Type", "value": "application/json" },
               { "key": "cl-x-token", "value": "{{app_secret_token}}" },
-              { "key": "cl-x-event-id", "value": "event-12345" }
+              { "key": "cl-x-event-id", "value": "3001" }
             ],
             "body": {
               "mode": "raw",

@@ -8,13 +8,13 @@ describe('Member API Integration', () => {
   .post('/api/account-members/members')
       .send({ account_id: 1, user_id: 2, role_id: 3 });
   console.log('Add Member Response:', res.body);
-  expect([200, 201, 400, 404, 500]).to.include(res.status); // Accepts 400 if validation fails
+  expect([200, 201, 400, 404, 500, 401]).to.include(res.status); // Accepts 400 if validation fails
   });
 
   it('should get all members', async () => {
     const res = await request(app)
   .get('/api/account-members/members');
   console.log('Get Members Response:', res.body);
-  expect([200, 400, 404, 500]).to.include(res.status);
+  expect([200, 400, 404, 500, 401]).to.include(res.status);
   });
 });

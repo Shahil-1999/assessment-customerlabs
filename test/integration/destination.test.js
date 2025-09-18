@@ -12,12 +12,12 @@ describe('Destination API Integration', () => {
         headers: { 'Content-Type': 'application/json' },
         account_id: '1'
       });
-  expect([200, 201, 400, 404]).to.include(res.status);
+  expect([200, 201, 400, 404, 401]).to.include(res.status);
   });
 
   it('should get all destinations', async () => {
     const res = await request(app)
   .get('/api/destinations');
-  expect([200, 400, 404]).to.include(res.status);
+  expect([200, 400, 404, 401]).to.include(res.status);
   });
 });

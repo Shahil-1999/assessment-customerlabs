@@ -2,13 +2,7 @@ const express = require('express');
 require('dotenv').config();
 const sequelize = require('./connection/db-connection');
 
-// Import route modules
-const accountMemberRoutes = require('./routes/account-members-routes');
-const accountRoutes = require('./routes/account-routes');
-const authRoutes = require('./routes/auth-routes');
-const destinationRoutes = require('./routes/destination-routes');
-const incomingDataRoutes = require('./routes/incoming-data-routes');
-const logsRoutes = require('./routes/logs-routes');
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -17,13 +11,9 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
-// Mount routes with /api prefix
-app.use('/api/account-members', accountMemberRoutes);
-app.use('/api/accounts', accountRoutes);
-app.use('/api/auth', authRoutes);
-app.use('/api/destinations', destinationRoutes);
-app.use('/api/incoming-data', incomingDataRoutes);
-app.use('/api/logs', logsRoutes);
+// Import route index
+const routes = require("./routes");
+app.use("/api", routes);
 
 // Fallback for unknown routes
 app.use((req, res) => {

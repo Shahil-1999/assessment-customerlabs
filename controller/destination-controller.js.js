@@ -1,5 +1,5 @@
 // controllers/destination.controller.js
-const { Destination } = require("../models/index");
+const { Destination, Account } = require("../models/index");
 
 const createDestination = async (req, res) => {
   try {
@@ -42,30 +42,26 @@ const getDestination = async (req, res) => {
 const getDestinationsByAccount = async (req, res) => {
   try {
     const { account_id } = req.params;
+
     if (!account_id) {
       return res
         .status(400)
         .json({ success: false, message: "account_id is required" });
     }
-    // Fetch destinations for the given account_id
-    const destinations = await Destination.findOne({
-      where: { 
-        account_id
-      },
+
+    // Directly fetch destinations
+    const destinations = await Destination.findAll({
+      where: { account_id },
+      attributes: { exclude: ["created_at", "updated_at"] },
     });
 
-    if (!destinations.length) {
-      return res.status(404).json({
-        success: false,
-        message: "No destinations found for this account",
-      });
-    }
     res.json({ success: true, destinations });
   } catch (error) {
     console.error("Error fetching destinations:", error);
     res.status(500).json({ success: false, message: "Internal server error" });
   }
 };
+
 
 const updateDestination = async (req, res) => {
   try {

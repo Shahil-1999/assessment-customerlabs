@@ -10,6 +10,7 @@ const router = express.Router();
 router.post('/', validate(destinationSchema, true), destinationController.createDestination);
 router.get('/', validate(null, true), destinationController.getDestinations);
 router.get('/:id', validate(null, true), destinationController.getDestination);
+router.get('/:account_id', validate(null, true), destinationController.getDestinationsByAccount);
 router.put('/:id', validate(destinationSchema, true), destinationController.updateDestination);
 router.delete('/:id', validate(null, true), destinationController.deleteDestination);
 

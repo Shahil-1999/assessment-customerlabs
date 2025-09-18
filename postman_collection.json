@@ -186,6 +186,18 @@
             }
           }
         },
+         {
+          "name": "Get Destination By Account ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/destinations/:account_id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations", ":account_id"]
+            }
+          }
+        },
         {
           "name": "Update Destination",
           "request": {

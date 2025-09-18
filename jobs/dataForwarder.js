@@ -1,7 +1,7 @@
 // jobs/dataForwarder.job.js
 const Queue = require('bull');
 const axios = require('axios');
-const Log = require('../models/log.model');
+const Log = require('../models/logs');
 
 // Initialize Bull queue
 const dataQueue = new Queue('data-forwarder', {

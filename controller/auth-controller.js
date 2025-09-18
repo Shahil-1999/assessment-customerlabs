@@ -5,9 +5,10 @@ const jwt = require('jsonwebtoken');
 
 const signup = async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.create({ email, password, role: 'Admin' });
-    res.status(201).json({ success: true, user });
+  const { email, password } = req.body;
+  const now = new Date();
+  const user = await User.create({ email, password, role: 'Admin', created_at: now, updated_at: now });
+  res.status(201).json({ success: true, user });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }

@@ -5,7 +5,7 @@ const { Account } = require('../../models');
 
 describe('Account Controller - Unit Tests', () => {
   it('should create an account successfully', async () => {
-    const mockReq = { body: { account_name: 'Test Account', website: 'http://test.com' } };
+    const mockReq = { body: { account_name: 'Test Account', website: 'http://test.com', created_by: 'user1', updated_by: 'user1' } };
     const mockRes = {
       status: sinon.stub().returnsThis(),
       json: sinon.stub(),

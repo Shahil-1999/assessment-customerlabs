@@ -1,48 +1,63 @@
-User Authentication & Authorization
+# CustomerLabs Assessment API
 
-JWT-based auth
+This is a Node.js Express API for managing accounts, destinations, users, and incoming webhook data with JWT-based authentication, role-based access control, and rate-limiting.
 
-Roles: Admin & Normal User
+---
 
-Account Management
+## Features
 
-CRUD operations on accounts
+### User Authentication & Authorization
+- JWT-based authentication
+- Roles: **Admin** & **Normal User**
 
-Destination Management
+### Account Management
+- CRUD operations on accounts
 
-CRUD operations for webhook destinations
+### Destination Management
+- CRUD operations for webhook destinations
+- Each destination linked to an account
 
-Each destination linked to an account
+### Account Members
+- Manage user memberships for accounts
 
-Account Members
+### Logs
+- Event logs of forwarded data
 
-Manage user memberships for accounts
+### Incoming Data Handling
+- Accepts JSON requests with `CL-X-TOKEN` and `CL-X-EVENT-ID` headers
+- Validates and forwards data to destinations via async queue
+- Rate-limited to **5 requests/sec per account**
 
-Logs
+### Validation
+- Request validation using **Joi**
 
-Event logs of forwarded data
+### Background Processing
+- Async webhook forwarding via **Bull.js** (Redis)
 
-Incoming Data Handling
+### Testing
+- Unit and integration tests with **Mocha**, **Chai**, and **Supertest**
 
-Accepts JSON with CL-X-TOKEN and CL-X-EVENT-ID headers
+---
 
-Validates & forwards data to destination via async queue
+## Getting Started
 
-Rate-limited (5 req/sec per account)
+### Prerequisites
+- Node.js >= 16
+- MySQL
+- Redis (for Bull queue)
+- npm or yarn
 
-Validation
+---
 
-Joi-based request validation
+## Setup & Running the Project
 
-Background Processing
+1. **Clone the repository**
+   ```bash
+   git clone <repo-url>
+   cd <repo-folder>
 
-Bull.js (Redis) queue for async webhook forwarding
+## To Run
+npm start
 
-Testing
-
-Mocha + Chai + Supertest for unit and integration test
-
-for running the project 
-step 1 create database
-step 2 = npm run migreate:up
-step 3 = npm run seed:all
+## To Test
+npm test

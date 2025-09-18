@@ -1,0 +1,332 @@
+{
+  "info": {
+    "_postman_id": "customerlabs-assessment-api",
+    "name": "CustomerLabs Assessment API",
+    "description": "Postman collection for all API endpoints in the CustomerLabs Assessment project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Accounts",
+      "item": [
+        {
+          "name": "Create Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_name\": \"Test Account\",\n  \"website\": \"http://test.com\",\n  \"created_by\": 1,\n  \"updated_by\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/accounts",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get All Accounts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/accounts",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "accounts"]
+            }
+          }
+        },
+        {
+          "name": "Get Account By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/accounts/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "accounts", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Update Account",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_name\": \"Updated Account\",\n  \"website\": \"http://updated.com\",\n  \"updated_by\": 2\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/accounts/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "accounts", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Account",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:3000/api/accounts/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "accounts", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/signup",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "signup"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/auth/login",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "http://localhost:3000/api/auth/logout",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Destinations",
+      "item": [
+        {
+          "name": "Create Destination",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"http://destination.com\",\n  \"http_method\": \"POST\",\n  \"headers\": {\"Content-Type\": \"application/json\"},\n  \"account_id\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/destinations",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations"]
+            }
+          }
+        },
+        {
+          "name": "Get All Destinations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/destinations",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations"]
+            }
+          }
+        },
+        {
+          "name": "Get Destination By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/destinations/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Update Destination",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"http://updated.com\",\n  \"http_method\": \"PUT\",\n  \"headers\": {\"Content-Type\": \"application/json\"},\n  \"account_id\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/destinations/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations", ":id"]
+            }
+          }
+        },
+        {
+          "name": "Delete Destination",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:3000/api/destinations/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "destinations", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account Members",
+      "item": [
+        {
+          "name": "Add Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account_id\": 1,\n  \"user_id\": 2,\n  \"role_id\": 3\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/account-members/members",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "account-members", "members"]
+            }
+          }
+        },
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/account-members/members",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "account-members", "members"]
+            }
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:3000/api/account-members/members/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "account-members", "members", ":id"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Incoming Data",
+      "item": [
+        {
+          "name": "Receive Data",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "cl-x-token", "value": "{{app_secret_token}}" },
+              { "key": "cl-x-event-id", "value": "event-12345" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"key\": \"value\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/incoming-data/server/incoming_data",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "incoming-data", "server", "incoming_data"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Logs",
+      "item": [
+        {
+          "name": "Get All Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/logs",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "logs"]
+            }
+          }
+        },
+        {
+          "name": "Get Log By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/api/logs/:id",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "logs", ":id"]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "app_secret_token",
+      "value": "your-app-secret-token-here"
+    }
+  ]
+}

@@ -13,14 +13,14 @@ const Log = sequelize.define(
     processed_timestamp: { type: DataTypes.DATE },
     received_data: { type: DataTypes.TEXT('long') },
     status: { type: DataTypes.STRING },
-    created_at: { type: DataTypes.DATE, allowNull: false },
-    updated_at: { type: DataTypes.DATE, allowNull: false },
   },
   {
     tableName: TABLES.Logs,
-    timestamps: false,
+    timestamps: true,      // ✅ enable automatic timestamps
+    underscored: true,     // ✅ maps createdAt → created_at, updatedAt → updated_at
   }
 );
+
 
 Log.associate = (models) => {
   Log.belongsTo(models.Account, { foreignKey: "account_id" });
